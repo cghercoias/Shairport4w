@@ -58,7 +58,7 @@ public:
 			CloseHandle(m_hErrorEvent);
 	}
 public:
-	bool Start(BYTE* addr, PCSTR strApName, BOOL bNoMetaInfo, BOOL bPassword, USHORT nPort);
+	bool Start(BYTE* addr, PCSTR strApName, BOOL bNoMetaInfo, BOOL bNoPassword, USHORT nPort);
 public:
 	HANDLE					m_hErrorEvent;
 	DNSServiceErrorType		m_nErrorCode;

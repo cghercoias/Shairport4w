@@ -206,7 +206,6 @@
       <TargetMachine>MachineX86</TargetMachine>
       <AdditionalDependencies>gdiplus.lib;kernel32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -240,7 +239,6 @@
     <Link>
       <SubSystem>Windows</SubSystem>
       <AdditionalDependencies>gdiplus.lib;kernel32.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <GenerateDebugInformation>true</GenerateDebugInformation>
       <GenerateDebugInformation>true</GenerateDebugInformation>
     </Link>
   </ItemDefinitionGroup>

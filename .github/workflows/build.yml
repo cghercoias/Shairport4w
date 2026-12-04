@@ -1,0 +1,54 @@
+name: build
+
+on:
+  push:
+    branches: [ master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Add MSBuild to PATH
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages (WTL)
+        shell: pwsh
+        run: msbuild Shairport4w.sln -t:restore -p:RestorePackagesConfig=true
+
+      - name: Build Release (x86)
+        shell: pwsh
+        run: msbuild Shairport4w.sln -m -p:Configuration=Release -p:Platform=Win32
+
+      - name: Build Release (x64)
+        shell: pwsh
+        run: msbuild Shairport4w.sln -m -p:Configuration=Release -p:Platform=x64
+
+      - name: Stage artifacts
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          $exes = Get-ChildItem -Recurse -Filter 'Shairport4w*.exe' |
+            Where-Object { $_.FullName -notmatch '\\.git\\' -and $_.FullName -notmatch '\\packages\\' }
+          $exes | ForEach-Object { Copy-Item $_.FullName 'artifacts\' -Force }
+          Get-ChildItem artifacts | Format-Table Name, Length -AutoSize
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Shairport4w-binaries
+          path: artifacts/*.exe
+
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*.exe
+          generate_release_notes: true
